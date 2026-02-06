@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplayer Arena</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2300e5ff'/><line x1='50' y1='50' x2='80' y2='50' stroke='white' stroke-width='6' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Stats panel (all-in-one) -->
+    <div id="hud">
+      <div class="hud-row hud-status">
+        <span id="status-dot"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-row">HP: <span id="hp-value">100</span></div>
+      <div class="hud-row">Players: <span id="player-count">0</span></div>
+      <div class="hud-row">Ping: <span id="ping-value">0</span><span class="hud-unit">ms</span></div>
+      <div class="hud-row">FPS: <span id="fps-value">0</span></div>
+    </div>
+
+    <!-- Debug overlay (toggle with backtick) -->
+    <div id="debug-panel" class="hidden">
+      <div class="debug-title">Netcode Debug</div>
+      <div>Server Tick: <span id="debug-tick">0</span></div>
+      <div>Pending Inputs: <span id="debug-pending">0</span></div>
+      <div>Interp Delay: <span id="debug-interp">0</span>ms</div>
+      <div>Local X: <span id="debug-x">0</span></div>
+      <div>Local Y: <span id="debug-y">0</span></div>
+    </div>
+
+    <!-- Respawn overlay -->
+    <div id="respawn-overlay" class="hidden">
+      <div class="respawn-text">YOU DIED</div>
+      <div class="respawn-sub">Respawning...</div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/input.js"></script>
+  <script src="/js/prediction.js"></script>
+  <script src="/js/interpolation.js"></script>
+  <script src="/js/renderer.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
